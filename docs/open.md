@@ -47,13 +47,14 @@ decisions that were deliberately deferred, and each says what would unblock it.
 - [ ] **Open it on macOS.** Nothing in the code is written for one platform.
       Nobody has run it there, so nothing is claimed.
 
-- [ ] **Refresh the README's recordings.** They were made against 1.0.0, so
-      the panel in them has the old General and Ambience tabs rather than
-      Cycle, Music and Settings, the face has no transport and the sun still
-      sets through the water. Nothing in them is false — it is all
-      still there — but a reader deciding whether to download is shown less
-      than they would get. Needs a Windows machine and a quiet afternoon, and
-      is worth doing once the face has stopped changing.
+- [ ] **Run 1.2.0's new rows on Linux.** For 1.2.0 only D9 was watched on
+      Linux, because it was the one the release could not ship without. The
+      panel's new layout (A12, D8), the click-through band (D12), the clouds
+      and the reflection (D13, D14), the music player (I) and the language (J)
+      were run on Windows, and their Linux column says "—". Nothing suggests
+      they differ, but the README only says supported where somebody looked.
+      One afternoon on the Mint machine with the `.deb` closes this, and D15's
+      number can be taken in the same sitting.
 
 ## Waiting on a decision
 
@@ -170,6 +171,14 @@ decisions that were deliberately deferred, and each says what would unblock it.
 - [x] **Launch with the session** — landed in 1.0.0, into the tray. The state
       is read from the operating system rather than stored, because it is the
       operating system's. `src/lib/autostart.ts`.
+
+- [x] **Refresh the README's recordings** — done for 1.2.0. The widget at
+      rest, the evening, compact and both panel recordings were rendered
+      again from the app itself in Chromium, the engine WebView2 uses, rather
+      than captured from a desktop. The panel ones exist in English and in
+      Spanish, and each README shows its own. Lock and the tray are still
+      the 1.0.0 recordings: they need a real desktop behind the widget, and
+      what they show has not changed.
 
 ## Answered
 

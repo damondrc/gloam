@@ -8,7 +8,7 @@ A floating, ambient focus timer that lives in the corner of your screen.
 
 <p align="center">
   <img src="docs/media/portrait.gif" width="600"
-       alt="The widget at rest over a dusk sky: clouds drifting across a mountain ridge, a flock crossing once, the readout holding at 30:00">
+       alt="The widget at rest over a dusk sky: clouds drifting above a mountain ridge with pines on its nearest slope, a flock crossing once, the readout holding at 30:00">
 </p>
 
 <p align="center">
@@ -168,9 +168,9 @@ the timer, the ground is where the machinery lives.
 
 <p align="center">
   <img src="docs/media/settings.gif" width="460"
-       alt="The chevron unfolds a panel below the horizon showing the general tab: the focus, break and session steppers, and the launch-at-login switch">
+       alt="The chevron unfolds a panel below the horizon on the Cycle tab: the focus, break and session steppers, with focus going up to 45 minutes, break down to 7 and sessions up to 5">
   <img src="docs/media/horizon.gif" width="460"
-       alt="The ambience tab: volume, the sound the widget speaks in, how alive the backdrop is, and the horizon cycling to Ridge">
+       alt="Settings, Ambience: volume, the sound the widget speaks in and how alive the backdrop is; the page scrolls to Horizon, which cycles from Water to Skyline to Ridge">
 </p>
 
 | Tab | |
@@ -256,8 +256,8 @@ thing to do to a laptop.
 
 | | Status |
 | --- | --- |
-| Windows 10/11 | Supported — verified against 1.0.0 |
-| Linux · X11 | Supported — verified against 1.0.0 |
+| Windows 10/11 | Supported — verified against 1.2.0 |
+| Linux · X11 | Supported — verified against 1.0.0, horizons rechecked for 1.2.0 |
 | Linux · Wayland | Not tested |
 | macOS | Never run |
 

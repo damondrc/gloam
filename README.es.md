@@ -38,8 +38,9 @@ toquetear, y esa es justamente la idea: la mayoría de las apps de enfoque son
 o un gestor de tareas con una cuenta regresiva pegada o una escena que pide
 que la mires, y las dos son una cosa más a la que prestarle atención.
 
-Las grabaciones de esta página muestran la interfaz en inglés. Gloam habla
-español desde la versión 1.2; más abajo está [cómo elegir el idioma](#ajustes).
+Las grabaciones del panel están en español. Las demás muestran el widget, que
+no tiene texto que traducir salvo FOCUS, BREAK y DONE; las del modo bloqueo y
+la bandeja son de la versión 1.0. Más abajo está [cómo elegir el idioma](#ajustes).
 
 ## Descargar
 
@@ -176,10 +177,10 @@ La flecha del borde inferior despliega un panel debajo del horizonte: el cielo
 es el temporizador y el suelo es donde vive la maquinaria.
 
 <p align="center">
-  <img src="docs/media/settings.gif" width="460"
-       alt="La flecha despliega un panel debajo del horizonte con los controles de enfoque, descanso y sesiones, en una versión anterior de la interfaz">
-  <img src="docs/media/horizon.gif" width="460"
-       alt="Los ajustes de ambiente: volumen, el sonido del widget, qué tan vivo está el fondo y el horizonte pasando a Cordillera, en una versión anterior de la interfaz">
+  <img src="docs/media/settings.es.gif" width="460"
+       alt="La flecha despliega un panel debajo del horizonte en la pestaña Ciclo: enfoque sube a 45 minutos, descanso baja a 7 y las sesiones suben a 5">
+  <img src="docs/media/horizon.es.gif" width="460"
+       alt="Ajustes, Ambiente: volumen, el sonido del widget y qué tan vivo está el fondo; la página baja hasta Horizonte, que pasa de Agua a Ciudad y a Cordillera">
 </p>
 
 | Pestaña | |
@@ -275,8 +276,8 @@ normal en una laptop.
 
 | | Estado |
 | --- | --- |
-| Windows 10/11 | Compatible, verificado con 1.0.0 |
-| Linux · X11 | Compatible, verificado con 1.0.0 |
+| Windows 10/11 | Compatible, verificado con 1.2.0 |
+| Linux · X11 | Compatible, verificado con 1.0.0; horizontes revisados para 1.2.0 |
 | Linux · Wayland | Sin probar |
 | macOS | Nunca se ejecutó |
 
