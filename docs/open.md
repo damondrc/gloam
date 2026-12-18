@@ -37,15 +37,24 @@ decisions that were deliberately deferred, and each says what would unblock it.
       always-on-top, the global shortcut and window positioning, since the app
       becomes an X11 client. If it holds, the packages could set it and the
       Wayland row would change from a limitation to a footnote.
+- [ ] **Confirm the language arrives on Linux.** Gloam starts in whichever
+      language `navigator.languages` puts first, and on Linux WebKitGTK is
+      expected to build that list from `LANG` and its relatives. Expected,
+      not watched. Section J of the checklist settles it. If the list comes
+      back empty or always English, the fallback is to ask Rust instead,
+      through the `sys-locale` crate, and hand the answer to the frontend
+      the way the work area already is.
 - [ ] **Open it on macOS.** Nothing in the code is written for one platform.
       Nobody has run it there, so nothing is claimed.
 
-- [ ] **Refresh the README's recordings.** They were made against 1.0.0, so
-      the panel in them has three tabs, the face has no transport and the sun
-      still sets through the water. Nothing in them is false — it is all
-      still there — but a reader deciding whether to download is shown less
-      than they would get. Needs a Windows machine and a quiet afternoon, and
-      is worth doing once the face has stopped changing.
+- [ ] **Run 1.2.0's new rows on Linux.** For 1.2.0 only D9 was watched on
+      Linux, because it was the one the release could not ship without. The
+      panel's new layout (A12, D8), the click-through band (D12), the clouds
+      and the reflection (D13, D14), the music player (I) and the language (J)
+      were run on Windows, and their Linux column says "—". Nothing suggests
+      they differ, but the README only says supported where somebody looked.
+      One afternoon on the Mint machine with the `.deb` closes this, and D15's
+      number can be taken in the same sitting.
 
 ## Waiting on a decision
 
@@ -153,9 +162,23 @@ decisions that were deliberately deferred, and each says what would unblock it.
       ridge in three ranges. Generated from a seed rather than drawn, so
       nothing had to be licensed and both scale with everything else.
       `src/lib/horizon.ts`.
+- [x] **A Spanish translation** — landed in 1.2.0. Asked for while 1.0 was
+      being built and deferred until the app had stopped changing shape, since
+      the work was less the words than deciding which of them are labels and
+      which are part of the picture: FOCUS, BREAK and DONE stayed English for
+      that reason. The language follows the system and can be chosen in
+      Settings. `src/lib/i18n/`, and the reasoning in `architecture.md`.
 - [x] **Launch with the session** — landed in 1.0.0, into the tray. The state
       is read from the operating system rather than stored, because it is the
       operating system's. `src/lib/autostart.ts`.
+
+- [x] **Refresh the README's recordings** — done for 1.2.0. The widget at
+      rest, the evening, compact and both panel recordings were rendered
+      again from the app itself in Chromium, the engine WebView2 uses, rather
+      than captured from a desktop. The panel ones exist in English and in
+      Spanish, and each README shows its own. Lock and the tray are still
+      the 1.0.0 recordings: they need a real desktop behind the widget, and
+      what they show has not changed.
 
 ## Answered
 
@@ -172,16 +195,6 @@ decisions that were deliberately deferred, and each says what would unblock it.
       thread above rather than fixed by adding the target — publishing a
       package nobody has installed is the thing the AppImage taught this
       project not to do.
-
-## Documented instead
-
-- [x] **The Spanish translation.** Asked for while 1.0 was being built, and
-      deferred past 1.1 on purpose: an interface this small is mostly nouns, and the work is
-      not the words but deciding which of them are labels and which are part
-      of the picture. FOCUS and BREAK are set in the widget's own type at its
-      own size and read as marks rather than as text, so they would most
-      likely stay. Nothing is blocked; there is simply nothing to translate
-      until the app has stopped changing shape.
 
 ---
 

@@ -38,9 +38,12 @@ window behaves differently on Windows.
 
 ## Results
 
-Version: **1.0.0-rc.1** — Date: **2026-09-14**
+Version: **1.2.0** — Date: **2026-12-18**, on the installers CI built for the
+release pull request. Rows not new or rewritten since then keep the marks they
+earned against **1.0.0-rc.1** on 2026-09-14.
 
-Windows: **Windows 11** — Linux: **Linux Mint 22, Cinnamon, X11**
+Windows: **Windows 11** — Linux: **Linux Mint 22, Cinnamon, X11** for 1.0.0;
+for 1.2.0, only D9 was run on Linux.
 
 Wayland was not tested: no session available. Every claim this project makes
 about it is inference, and the README says so.
@@ -60,7 +63,7 @@ about it is inference, and the README says so.
 | A9 | The tour appears on that first run, unfolded below the widget and entirely on screen | OK | OK |
 | A10 | Its four steps move forward and back, and `Skip` ends it | OK | OK |
 | A11 | Locking, folding to compact or closing the panel **suspends** the tour and returns to the same step; only `Skip` and the last arrow end it | OK | OK |
-| A12 | It does not appear on the next launch, and **Keys → Show the tour again** brings it back | OK | OK |
+| A12 | It does not appear on the next launch, and **Settings → Keys → Show the tour again** brings it back | OK | — |
 
 **A7 to A12 are the exception to the release-build rule at the top**, and it is
 worth saying why rather than leaving it to be worked out. A first run means no
@@ -110,14 +113,14 @@ reading A7.
 | D5 | No resize border or resize cursor appears around the widget | OK | OK |
 | D6 | The bottom corners stay rounded with the panel open and closed | OK | OK |
 | D7 | Locking with the panel open closes the panel, leaving only the dimmed backdrop | OK | OK |
-| D8 | All four tabs fit the panel without clipping at the bottom — at 80% and at 180% | | |
-| D9 | Each of the three horizons draws: Water, Skyline, Ridge | OK | OK |
+| D8 | Cycle and Music fit the panel without clipping at the bottom, in English and in Spanish — at 80% and at 180%. A Settings page that runs longer scrolls with the wheel, and its bottom edge fades while there is more below | OK | — |
+| D9 | Each of the three horizons draws: Water, Skyline, Ridge. On Skyline and Ridge the two far planes are there and filled — neither missing nor black — and paler at the foot than at the top | OK | OK |
 | D10 | The choice survives a restart, and the same city or range comes back while the window stays open | OK | OK |
 | D11 | Compact keeps whichever horizon was picked, as a low profile rather than dropping it | OK | OK |
-| D12 | Nothing beside or below the widget catches clicks — at 80%, at 180%, in compact, and again after locking and unlocking. See below | | |
-| D13 | Clouds at dusk have soft edges, with no vertical seams down the sides of a bank | | |
-| D14 | On water, the sun leaves a soft reflection as it comes down and none once it is under; the moon's, at the start of a break, is plainly fainter | | |
-| D15 | At rest, the processor cost is recorded. Not a pass or a fail — a number, so the next version has something to be compared with. See below | | |
+| D12 | Nothing beside or below the widget catches clicks — at 80%, at 180%, in compact, and again after locking and unlocking. See below | OK | — |
+| D13 | Clouds at dusk have soft edges, with no vertical seams down the sides of a bank | OK | — |
+| D14 | On water, the sun leaves a soft reflection as it comes down and none once it is under; the moon's, at the start of a break, is plainly fainter | OK | — |
+| D15 | At rest, the processor cost is recorded. Not a pass or a fail — a number, so the next version has something to be compared with. See below | — | — |
 
 **D8 is the one to look at first.** The panel is one height for every tab,
 sized to the tallest, and that height is a constant somebody has to keep in
@@ -228,6 +231,16 @@ Which means glibc is not what decides the floor. The `.deb` also depends on
 the one this check was written to test. Worth knowing before anyone tries to
 widen the range by building somewhere older still.
 
+**D9 was passed for 1.0.0 and is blank again on purpose.** The far planes of
+the city and the range used to be flat colours from the stylesheet. Since 1.2
+each is filled by a gradient named in a `fill` attribute, whose two stops take
+their colours from custom properties — and if an engine fails to resolve
+either half of that, the plane is not the wrong colour, it is not drawn. It
+was checked in Chromium while it was being built. WebKitGTK is the one that
+has to be watched doing it, so the Linux column of this row is the one that
+matters: a city with only its nearest row of houses, or a range with only its
+nearest hill, is a NO.
+
 **D12, tested by clicking rather than looking.** The band this row exists for
 is invisible by nature, and on Linux it is still there — GTK will not make the
 window shorter than 200 pixels — so measuring the window proves nothing. What
@@ -270,22 +283,22 @@ document.
 
 | # | Check | Win 11 | Linux |
 | --- | --- | --- | --- |
-| I1 | The folder picker opens, and the folder chosen appears in the panel with the right number of tracks | | |
-| I2 | FLAC plays. So does anything else in the folder | | |
-| I3 | Previous, play/pause and next all do what they say, and the name on the face follows | | |
-| I4 | A track ending on its own moves to the next one, with no gap worth noticing | | |
-| I5 | The music volume moves the music and nothing else; the widget's own volume moves the widget and nothing else | | |
-| I6 | The folder survives a restart, and **nothing plays until asked** | | |
-| I7 | A folder that has been renamed or unplugged since says so, rather than pretending | | |
-| I8 | A phase boundary ducks the music and lets it back up, with no step audible in either fade | | |
-| I9 | Pressing buttons during a phrase does not make the music bounce | | |
-| I10 | Plugging in headphones mid-track moves the music within a couple of seconds, near where it was — **and stops the old device** | | |
-| I11 | Unplugging them again comes back the same way | | |
-| I12 | Changing device while paused does not start the music | | |
-| I13 | Quitting Gloam stops the audio, with no process left holding the device | | |
-| I14 | Shuffle plays every track once before any repeats, and turning it off carries on in folder order from the current track | | |
-| I15 | With crossfade on, a track ending by itself blends into the next with no dip in the middle; next and previous still cut straight away | | |
-| I16 | Both switches survive a restart | | |
+| I1 | The folder picker opens, and the folder chosen appears in the panel with the right number of tracks | OK | — |
+| I2 | FLAC plays. So does anything else in the folder | OK | — |
+| I3 | Previous, play/pause and next all do what they say, and the name on the face follows | OK | — |
+| I4 | A track ending on its own moves to the next one, with no gap worth noticing | OK | — |
+| I5 | The music volume moves the music and nothing else; the widget's own volume moves the widget and nothing else | OK | — |
+| I6 | The folder survives a restart, and **nothing plays until asked** | OK | — |
+| I7 | A folder that has been renamed or unplugged since says so, rather than pretending | OK | — |
+| I8 | A phase boundary ducks the music and lets it back up, with no step audible in either fade | OK | — |
+| I9 | Pressing buttons during a phrase does not make the music bounce | OK | — |
+| I10 | Plugging in headphones mid-track moves the music within a couple of seconds, near where it was — **and stops the old device** | OK | — |
+| I11 | Unplugging them again comes back the same way | OK | — |
+| I12 | Changing device while paused does not start the music | OK | — |
+| I13 | Quitting Gloam stops the audio, with no process left holding the device | OK | — |
+| I14 | Shuffle plays every track once before any repeats, and turning it off carries on in folder order from the current track | OK | — |
+| I15 | With crossfade on, a track ending by itself blends into the next with no dip in the middle; next and previous still cut straight away | OK | — |
+| I16 | Both switches survive a restart | OK | — |
 
 **I10 on Linux** is the row most likely to behave differently. PulseAudio and
 PipeWire both move streams between devices on their own, which may mean the
@@ -297,6 +310,27 @@ is hearing it in both.
 a machine with no gstreamer plugin for it should be no different from one with;
 if FLAC is silent here and plays elsewhere, that assumption is wrong and the
 whole shape of the feature needs revisiting.
+
+### J · Language
+
+Gloam asks the WebView which languages the system prefers, and the WebView
+does not get the answer the same way on both platforms. On Windows it is the
+display language set in Settings. On Linux, WebKitGTK reads it from the
+environment — `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or `LANG` — which is what
+a desktop sets from its region settings and what a terminal can override
+for one launch: `LANG=es_MX.UTF-8 gloam`. The automated tests cover what
+Gloam does with the list. J1–J4 cover whether the list arrives at all,
+and J5–J7 what happens once somebody chooses for themselves.
+
+| # | Check | Win 11 | Linux |
+| --- | --- | --- | --- |
+| J1 | With the system in Spanish (any region), the **first frame** is in Spanish — the tour, the tooltips, the panel — with no English shown first | OK | — |
+| J2 | With the system in any other language, it opens in English | OK | — |
+| J3 | The tray menu is in the same language as the widget the first time it is opened | OK | — |
+| J4 | FOCUS, BREAK and DONE stay as they are in Spanish, and with music loaded the label does not run under the transport controls on hover | OK | — |
+| J5 | Choosing a language in **Settings → Language** changes every word at once — the panel, the tooltips and the tray menu — without a restart | OK | — |
+| J6 | A language chosen by hand survives Quit and relaunch, and is the **first frame** shown, even with the system in the other language | OK | — |
+| J7 | Back on **System**, it follows the system again, and the line under it names the language the system is in | OK | — |
 
 ### Notes
 
@@ -326,7 +360,14 @@ resists screen edges and other windows' edges because Muffin does that to every
 window. The screen-edge half is configurable; the window-to-window half has not
 been since Cinnamon 5.4.
 
-**Nothing is left unrun.** Every one of the sixty-four rows was checked on
+**For 1.2.0, Linux was run only where it had to be.** D9 is the row this
+version could not ship without, since a gradient WebKitGTK fails to resolve
+leaves a far plane undrawn rather than miscoloured, and it was watched there.
+Every other row new to 1.2.0 was run on Windows; their Linux column is "—",
+which the README's support table reflects. D15 is a number nobody has taken
+yet.
+
+**For 1.0.0, nothing was left unrun.** Every one of the sixty-four rows was checked on
 every platform it exists on, for 1.0.0 — including the twenty-one that were
 new or rewritten, and the three whose old marks were withdrawn because they had
 been earned by a different question. The four `n/a` are questions Windows does

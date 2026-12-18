@@ -3,8 +3,12 @@
 A floating, ambient focus timer that lives in the corner of your screen.
 
 <p align="center">
+  <strong>English</strong> · <a href="README.es.md">Español</a>
+</p>
+
+<p align="center">
   <img src="docs/media/portrait.gif" width="600"
-       alt="The widget at rest over a dusk sky: clouds drifting across a mountain ridge, a flock crossing once, the readout holding at 30:00">
+       alt="The widget at rest over a dusk sky: clouds drifting above a mountain ridge with pines on its nearest slope, a flock crossing once, the readout holding at 30:00">
 </p>
 
 <p align="center">
@@ -83,6 +87,8 @@ distance between an ambient backdrop and a busy one.</em></p>
   steps aside when Gloam has something to say, and follows your headphones.
 - **Soft synthesised sound** for its own voice — no bundled audio files, and
   no jump scares.
+- **In English and Spanish.** It follows your system's language, or the one
+  you choose.
 - **Opens with your session** if you ask it to, into the tray rather than onto
   your screen.
 - **No accounts, no network, no statistics.** Gloam opens no connections at all.
@@ -97,7 +103,7 @@ rest it reads as scenery.
 | --- | --- |
 | `Space` | Start / pause |
 | `C` | Toggle compact mode |
-| `S` | Open or close the settings panel |
+| `S` | Open or close the panel |
 | `+` / `-` | Scale the widget up or down |
 | `Ctrl+Alt+G` | Toggle lock, from anywhere |
 
@@ -162,17 +168,26 @@ the timer, the ground is where the machinery lives.
 
 <p align="center">
   <img src="docs/media/settings.gif" width="460"
-       alt="The chevron unfolds a panel below the horizon showing the general tab: the focus, break and session steppers, and the launch-at-login switch">
+       alt="The chevron unfolds a panel below the horizon on the Cycle tab: the focus, break and session steppers, with focus going up to 45 minutes, break down to 7 and sessions up to 5">
   <img src="docs/media/horizon.gif" width="460"
-       alt="The ambience tab: volume, the sound the widget speaks in, how alive the backdrop is, and the horizon cycling to Ridge">
+       alt="Settings, Ambience: volume, the sound the widget speaks in and how alive the backdrop is; the page scrolls to Horizon, which cycles from Water to Skyline to Ridge">
 </p>
 
 | Tab | |
 | --- | --- |
-| **General** | How long a run is, and whether the machine opens Gloam by itself. |
+| **Cycle** | How long a run is: focus, break and how many sessions. Nothing else, because it is the one opened before every session. |
+| **Music** | Which folder to play, how loud, shuffle and crossfade. |
+| **Settings** | Everything set once and lived with, as a short list that opens a page per line. |
+
+| Settings | |
+| --- | --- |
 | **Ambience** | What the widget is like to sit beside: volume, the material it sounds like, how alive the sky is, and what the horizon is. |
-| **Music** | Which folder to play, and how loud. |
+| **Language** | English or Español. Left on **System**, Gloam speaks whichever of the two your system prefers, and English if it prefers neither. |
+| **Startup** | Whether the machine opens Gloam by itself. |
 | **Keys** | Every shortcut, and the way back to the tour. |
+
+Each line of the list says what it is currently set to, so most of the time
+there is no need to open it.
 
 **Sound.** Three sets, each an instrument, a phrase and a kit of button sounds
 picked together and named for their material.
@@ -198,8 +213,8 @@ standing on it.
 | | |
 | --- | --- |
 | **Water** | A flat band. What Gloam has always looked like. |
-| **Skyline** | A city, lighting up as the sky goes dark and out again through the break. |
-| **Ridge** | Three ranges at three distances. |
+| **Skyline** | A lived-in town of roofs and chimneys, lighting up as the sky goes dark and out again through the break. |
+| **Ridge** | Three ranges at three distances, with stands of pines on the nearest. |
 
 **Music.** Point Gloam at a folder and it plays what is in it — FLAC, MP3,
 Vorbis, WAV or AAC — with previous, play and next on the widget's face and the
@@ -230,8 +245,8 @@ says which of the two you will get.
 The first time, bottom right at 150% — inside the usable area rather than
 behind the taskbar, and big enough to read at a glance from across the desk.
 And it introduces itself once: four steps, each of which can be followed while
-it is being described, and then never again unless you ask for it from the Keys
-tab.
+it is being described, and then never again unless you ask for it from
+**Settings → Keys**.
 
 After that it remembers where you left it, and checks that position against the
 screens actually attached before using it — unplugging a monitor is an ordinary
@@ -241,8 +256,8 @@ thing to do to a laptop.
 
 | | Status |
 | --- | --- |
-| Windows 10/11 | Supported — verified against 1.0.0 |
-| Linux · X11 | Supported — verified against 1.0.0 |
+| Windows 10/11 | Supported — verified against 1.2.0 |
+| Linux · X11 | Supported — verified against 1.0.0, horizons rechecked for 1.2.0 |
 | Linux · Wayland | Not tested |
 | macOS | Never run |
 

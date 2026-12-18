@@ -247,35 +247,53 @@ placement is deliberate: the sky is the timer, the ground is where the
 machinery lives. Controls laid over the gradient would be hard to read and
 would break the one idea the backdrop carries.
 
-**Keys** is the odd tab and earned its place by being odd: it is the only one
-with nothing to change. Folding a reference table in among controls would have
-made it look like a setting and made the controls harder to scan, so it is kept
-apart — which is also why it can hold *Show the tour again* without that
-reading as a preference either.
+Three tabs, split by how often each is reached for. **Cycle** is opened before
+a session, so it holds the three durations and nothing else. **Music** is the
+other thing touched while working. **Settings** holds everything that is set
+once and lived with: the ambience, the language, launching at login, and
+the keys.
 
-The other two were three for a while, with sound and the backdrop apart. They
-were apart because they were built at different times, not because anyone
-choosing between them thinks of them as different: both answer how much of
-itself the widget should make you aware of. Reuniting them left the panel
-describing the widget instead of its own history — and the tab that replaced
-theirs is the one that is not a setting at all.
+Until 1.2 there were four tabs — General, Ambience, Music and Keys — and
+General carried the startup switch under the durations. That put the least
+frequent setting on the most frequent page, and it left no room for anything
+new: the panel is one height for every tab, so a fifth row anywhere would have
+made all of them taller. Grouping by frequency answered both. Before that, the
+backdrop and the sound had been tabs of their own, apart only because they were
+built at different times; both answer how much of itself the widget should make
+you aware of, and they are still one page.
 
-Tabs rather than one column, because stacked the sections run past 280 design
-pixels — at 180% scale, most of a laptop screen. The tab is navigation rather
-than preference, so it is not remembered.
+Settings is an index rather than a page. Each line opens a page of its own and
+says what it is currently set to, so most visits end at the index: the answer
+is read off the line. A long list with headings and sections that fold open in
+place were both drawn beside it first. The list needed the most scrolling, and
+the folding sections still scrolled with Ambience open while hiding the values
+of the ones that were shut. The index costs one more click to change anything,
+which suits things that rarely change.
+
+**Keys** is still the odd one and still kept apart: it is the only page with
+nothing to change, and as the last line of an index it no longer sits among
+controls, which is what earned it a tab of its own before. That is also why it
+can hold *Show the tour again* without that reading as a preference.
 
 The panel is one height for every tab, sized to the tallest, because a panel
 that resized as you moved between tabs would make the window jump under the
-pointer that was navigating it. The cost is that the shortest tab carries the
-tallest one's height, and it is a constant somebody has to keep in step by eye —
-which is why the platform checklist has a row for it.
+pointer that was navigating it. Settings does not count towards it: a page
+that runs longer than the panel scrolls inside it, with the edge that has more
+behind it fading out, so a new setting costs a line of the index rather than
+height on every tab. Music is the tallest now, and the panel went from 214
+design pixels to 189. The cost is that the shortest tab carries the tallest
+one's height, and it is a constant somebody has to keep in step by eye — which
+is why the platform checklist has a row for it.
+
+Neither the tab nor the page is remembered. Both are navigation rather than
+preference, and the panel always opens on Cycle.
 
 Durations are steppers rather than number fields. At this size a form input
 looks borrowed from another application, and more usefully a stepper cannot
 produce an invalid value — there is no empty state and nothing to mistype. They
 freeze while the timer runs, so a stray click cannot discard a session; when
-the run is paused part-way the panel says that applying a change will restart
-it, rather than letting the cost be discovered.
+the run is paused part-way a line under them says that applying a change will
+restart it, rather than letting the cost be discovered.
 
 ### Launch at login
 
@@ -294,6 +312,91 @@ it, and a session manager is not a person reaching. Unless there is nowhere to
 be hidden — on a desktop that could not create a tray the flag is ignored and
 the widget opens on screen, because starting hidden with nothing to bring it
 back is starting lost.
+
+## Language
+
+Gloam speaks English and Spanish, and the second was added by first moving
+every word of the first into one place: `src/lib/i18n/en.ts`, nested by where
+each line appears, so it reads top to bottom like the interface rather than
+like a list of keys. Spanish is `es.ts` beside it.
+
+There is no library. What one would provide is a dictionary per language, a
+way to choose between them, and a guarantee that every dictionary covers every
+line — and the third is what libraries do least well, because they look a key
+up at run time and find it missing when somebody reads the screen. Here the
+English dictionary is an ordinary object and the shape of every other language
+is derived from it, so a dictionary that leaves a line out, adds one, or takes
+different arguments does not compile. The tests cover what the compiler
+cannot see: a line that is present and says nothing.
+
+Anything with a number or a name inside it is a function rather than a
+template with a placeholder. A placeholder can be misspelt or dropped and
+nothing notices until it is on screen; a function's arguments are checked
+like any other code, and each language builds the sentence around the value
+however its grammar wants. Spanish shows why it matters. A control's arrows
+say *Sonido anterior* rather than *Anterior sonido*, because *anterior* does
+not change with gender and so is safe after any name, and the plural of
+*pista* is the language's own business rather than an `s` appended by the
+English rule.
+
+Translating was mostly deciding what is not a sentence. FOCUS, BREAK and DONE
+stay in English in every language: they are set in the widget's own type at
+the widget's own size, they read as marks on the sky rather than as words, and
+the Spanish for them — ENFOQUE, DESCANSO — runs into the music controls in the
+strip they share. Drawn side by side first, as everything visual is here, and
+decided by looking. The sound sets and the horizons are translated, because
+they are names on a control. Gloam, Ctrl+Alt+G and the formats a music folder
+may hold are the same in every language.
+
+### Which language
+
+What is stored is a preference, not a language: `system`, or a language picked
+by hand under Settings. Storing whichever language `system` happened to mean
+on the first launch would have been simpler and would have stranded somebody
+who never opens Settings in that language after they changed their system.
+Left on `system`, Gloam follows the system every time it starts.
+
+Following the system means the first entry in `navigator.languages` that there
+is a dictionary for. Only the language is read and never the region — Gloam
+has one Spanish, and it serves somebody in Madrid better than English would —
+and the first match wins rather than only the first entry, so a system set to
+German with Spanish second gets Spanish. Underscores count as separators as
+well as hyphens, because on Linux the list is built from a POSIX locale such
+as `es_MX.UTF-8` and is not always tidied. When nothing matches, English,
+because it is the language every line was written in first.
+
+The list is asked of the WebView rather than of Rust. On Windows it is the
+system's own; on Linux WebKitGTK is expected to build it from `LANG` and its
+relatives, which is expected rather than watched until the checklist's J
+section has been run there. If it turns out empty or always English, Rust can
+read the locale itself through the `sys-locale` crate and hand it over the way
+it already hands over the work area — the fallback is written down in
+[open.md](open.md) beside the check.
+
+The preference is set before the first frame is drawn, so somebody who chose
+Spanish never sees a flash of their system's language on the way to it, and
+`<html lang>` follows the language so a screen reader pronounces it as what
+it is. A preference read back from storage goes through the same validation
+as every other: anything that is not a current option falls back to `system`
+rather than to English, because the system is the better guess at what the
+person can read.
+
+The languages are listed under their own names, *English* and *Español*, in
+every language. Somebody who has ended up in one they cannot read has to be
+able to find theirs in the list, and the name of their language written in
+someone else's does not help. Only *System* is translated, as the one option
+that is a word rather than a language, and the line under it says which
+language the system turned out to be, since *System* alone does not.
+
+### The tray
+
+The tray menu is built in Rust before the interface has chosen a language, and
+Rust has no dictionary of its own — keeping one source of truth for the words
+is the point of all of this. So the menu starts in English, as it always did,
+and the frontend renames it once it knows what to call things and again
+whenever the language changes. The show and hide entry is renamed in whichever
+state the window is already in, so renaming it never also flips what it
+offers.
 
 ## Sound
 
@@ -576,6 +679,59 @@ than a transparency. Fading a far ridge instead is cheaper and looks
 plausible until the moon rises behind it — a mountain you can see the moon
 through is not a mountain.
 
+Mist follows the same rule. The two far planes of either horizon are filled
+from their own colour at the top to that colour with air in it at the foot,
+and the air is the colour of the sky's lowest band: orange under a setting
+sun, deep blue at midnight. Both ends are opaque. What it buys is the line
+where a nearer plane crosses a farther one, which is dark against pale rather
+than dark against nearly as dark, and that line is most of what depth is in
+thirty-three pixels.
+
+### What the shapes are
+
+Until 1.2 a building was a rectangle and a range was a zigzag. Both read as
+what they were meant to be, and both looked like the output of a loop: the
+city a bar chart with windows, the range a row of teeth. Nothing was wrong
+with either except that it was square.
+
+A building is now an outline. It has one of seven roofs — flat, stepped back,
+stepped to one side, pitched, pitched one way, a steeple, and rarely a dome —
+and a level roof may carry something: a plant room, a stair hatch, an aerial,
+a pergola, a shrub in a pot, now and then a water tank. A pitched roof may
+have a chimney or a dormer through it. Facades are glazed one of three ways
+rather than all alike, and an alley wide enough gets a tree. The detail lives
+in the silhouette, because at this size the silhouette is all there is.
+
+Which city it is was chosen by drawing three side by side. A business
+district — slender towers with stepped crowns and spires, a crane — is the
+more striking skyline, and that was the case against it. The one that was
+kept is lower, mixed and a little crowded, with about the same amount of
+everything all the way across, so the eye has nowhere in particular to land.
+For something that sits under a clock all day that evenness is the quality
+wanted. The roofs still change with distance: flat blocks and the odd steeple
+far off, pitched roofs in the middle, and houses nearest.
+
+A range is the envelope of its summits. Each summit has a height and two
+slopes of its own, the range at any point is whichever stands highest there,
+and a little noise on top means nothing that looks like a straight line is
+one. The far range is sharp, the middle one rounded, and the nearest is a low
+hill with pines on it.
+
+Both took one round of restraint after the first drawing, and the two
+corrections were the same correction. The first city had a water tank on most
+roofs and the first forest ran the length of the nearest slope, and each was
+the busiest thing in the widget: one recognisable shape repeated is a pattern,
+and a pattern is what the eye stops on. So tanks are now the rarest thing on a
+roof, and trees come in stands — taller in the middle, dwindling to the
+edges, with bare slope between one and the next. The bare slope is what lets a
+stand be noticed and what lets it be ignored. Two seeds were dropped from the
+cast after being measured rather than looked at, for coming out wooded almost
+end to end, and a test now holds every seed the app can show to leaving a
+good part of each range bare.
+
+None of it costs a frame. It is more shapes than before — a couple of hundred
+for the city, a path of pines for the range — and every one is static.
+
 The city is the one that does something. It fills in through the sunset, is at
 its fullest the moment the sun has gone, and empties again through the break as
 the place turns in for the night. The same clock the sky is already keeping,
@@ -596,8 +752,8 @@ it at once. About a quarter never light at all, one in eight is already on
 before the sun is down, and one in six is still burning when the break ends,
 because a grid that fills in completely stops being a city and becomes a
 spreadsheet, and a city with every light off at dusk is one nobody lives in.
-The whole facade is glazed, roof to pavement: lights gathered near the roofs
-read as a strip rather than as buildings.
+A facade is glazed from its eaves for as far down as a row still fits, so no
+building stops with a whole row's worth of dark wall under its lights.
 
 Neither shape is drawn. Both are generated, and each launch draws one from a
 short cast of seeds that were rendered and looked at first — so "picked at

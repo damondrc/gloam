@@ -13,7 +13,46 @@ commit that made the change, and in the architecture notes.
 
 ## [Unreleased]
 
-## [1.1.0]  — 2026-10-15
+## [1.2.0] — 2026-12-18
+
+### Added
+
+- **Spanish.** Every line of the interface has a Spanish version — the
+  panel, the tour, the tooltips, what a screen reader announces and the tray
+  menu — in neutral Latin American Spanish. FOCUS, BREAK and DONE stay as
+  they are: they read as marks on the sky rather than as words, and the
+  Spanish for them does not fit beside the music controls.
+  Gloam speaks whichever of its languages your system prefers, from the
+  first frame, and English when it has none of them. Any Spanish counts,
+  whatever the region. **Settings → Language** picks one by hand instead,
+  and keeps it whatever the system says; each language is listed under its
+  own name, so the way back is readable from either one. The README has a
+  Spanish version too, [README.es.md](README.es.md); the rest of the
+  documentation stays in English.
+
+### Changed
+
+- **The city and the mountains were redrawn.** Both were made of the plainest
+  shapes that would do — rectangles for buildings, a zigzag for a range — and
+  looked it. The city is now a lived-in town: pitched roofs, chimneys, the odd
+  steeple and dome, aerials and stair hatches on the flat roofs, and trees in
+  the alleys, with facades glazed three different ways. The mountains have
+  sharp peaks far off, rounded hills in front of them, and stands of pines on
+  the nearest slope, with bare hillside between one stand and the next. The
+  far planes of both thin toward the colour of the sky at their feet. Nothing
+  moves, and each still takes exactly the bottom quarter of the widget. Which
+  city or range you get is still drawn from a short list at launch; the lists
+  were chosen again for the new shapes.
+- **The panel has three tabs: Cycle, Music and Settings.** Cycle holds the
+  three durations and nothing else, since it is the tab opened before every
+  session. Everything set once and lived with moved into Settings, a short
+  list of Ambience, Startup and Keys that opens a page per line and says on
+  each line what it is set to. A page taller than the panel scrolls inside
+  it, so the panel itself got shorter rather than taller, from 214 design
+  pixels to 189. The arrow and `S` now say they open the panel rather than
+  the settings, since Settings is one of its tabs and not where it opens.
+
+## [1.1.0] — 2026-10-15
 
 ### Added
 
@@ -381,7 +420,8 @@ commit that made the change, and in the architecture notes.
 - Fixed 30/10 focus and break cycles.
 - An ambient sky whose state encodes progress, and chimes on each transition.
 
-[Unreleased]: https://github.com/damondrc/gloam/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/damondrc/gloam/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/damondrc/gloam/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/damondrc/gloam/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/damondrc/gloam/compare/v0.6.0...v1.0.0
 [0.6.0]: https://github.com/damondrc/gloam/compare/v0.5.0...v0.6.0
