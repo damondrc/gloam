@@ -141,13 +141,12 @@ pub fn run() {
     ]);
 
     #[cfg(not(desktop))]
-    let builder =
-        builder.invoke_handler(tauri::generate_handler![
-            dismiss,
-            tray_present,
-            fit_input,
-            tray_text
-        ]);
+    let builder = builder.invoke_handler(tauri::generate_handler![
+        dismiss,
+        tray_present,
+        fit_input,
+        tray_text
+    ]);
 
     builder
         .setup(|app| {
